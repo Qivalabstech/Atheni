@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atheni — The AI Adoption Company</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1A2E; --paper:#F7F7F5; --paper-2:#ECECE8;
+    --indigo:#5B5FEF; --indigo-deep:#4344C4; --indigo-tint:#EAEAFC;
+    --coral:#FF6B4A; --coral-deep:#E04E2E;
+    --slate:#5C5C6E; --line:#DEDEDA; --white:#FFFFFF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 32px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  .pitch-banner{background:var(--coral); color:white; text-align:center; padding:9px; font-size:12.5px; font-family:'JetBrains Mono',monospace;}
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(247,247,245,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px;}
+  .brand .dot{width:9px; height:9px; border-radius:50%; background:var(--coral);}
+  .navlinks{display:flex; gap:32px; font-size:14px; font-weight:500; color:var(--slate);}
+  @media (max-width:900px){ .navlinks{display:none;} }
+  .navcta{background:var(--ink); color:white; font-size:13.5px; font-weight:600; padding:11px 22px; border-radius:24px; text-decoration:none;}
+
+  .hero{padding:88px 0 40px;}
+  .hero-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  @media (max-width:960px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--indigo-deep); margin-bottom:20px; font-weight:600;}
+  h1.display{font-size:clamp(32px,4.2vw,50px); font-weight:700; line-height:1.1; margin-bottom:20px; letter-spacing:-0.01em;}
+  h1.display em{font-style:normal; color:var(--indigo);}
+  .hero p.lead{font-size:17px; color:var(--slate); max-width:460px; margin-bottom:30px;}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:15px 28px; border-radius:28px; font-weight:600; font-size:14.5px; text-decoration:none; border:1.5px solid var(--ink); transition:all .2s ease;}
+  .btn-primary{background:var(--ink); color:white;}
+  .btn-primary:hover{background:var(--indigo-deep); border-color:var(--indigo-deep);}
+  .btn-ghost{background:transparent; color:var(--ink);}
+  .btn-ghost:hover{background:var(--ink); color:white;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* Role simulator - signature element */
+  .sim-card{background:var(--ink); border-radius:16px; padding:28px; color:white;}
+  .sim-label{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:#A7A9F5; margin-bottom:16px;}
+  .role-picker{display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap;}
+  .role-btn{background:#28283F; border:1px solid #3A3A55; color:#C7C7DA; padding:8px 14px; border-radius:20px; font-size:12.5px; cursor:pointer; transition:all .15s;}
+  .role-btn.active{background:var(--indigo); border-color:var(--indigo); color:white;}
+  .chat-mock{background:#111120; border-radius:10px; padding:18px; min-height:180px; position:relative;}
+  .chat-line{font-size:13px; color:#8B8DA8; margin-bottom:10px;}
+  .chat-user{background:#28283F; border-radius:8px; padding:10px 12px; font-size:13px; color:#E4E4F0; margin-bottom:10px; max-width:80%;}
+  .nudge{background:linear-gradient(135deg,var(--indigo),#7B7EFA); border-radius:10px; padding:14px; font-size:12.5px; color:white; margin-top:14px; animation:rise .4s ease; position:relative;}
+  .nudge::before{content:'💡 Atheni nudge'; display:block; font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; opacity:0.85; margin-bottom:6px;}
+  @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .stats-strip{background:var(--ink); padding:48px 0;}
+  .stats-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;}
+  @media (max-width:700px){ .stats-grid{grid-template-columns:1fr 1fr;} }
+  .stat-num{font-family:'Space Grotesk',sans-serif; font-size:32px; font-weight:700; color:white;}
+  .stat-label{font-size:11.5px; color:#9797B0; margin-top:6px; text-transform:uppercase; letter-spacing:0.04em;}
+
+  .section{padding:84px 0;}
+  .section-head{max-width:600px; margin-bottom:48px;}
+  .kicker{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--coral-deep); margin-bottom:16px; font-weight:600;}
+  h2.display{font-size:clamp(26px,3.2vw,34px); font-weight:700; letter-spacing:-0.01em;}
+  .section-head p{color:var(--slate); font-size:16px; margin-top:14px;}
+
+  .steps-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  @media (max-width:800px){ .steps-grid{grid-template-columns:1fr;} }
+  .step{background:var(--white); padding:34px 28px;}
+  .step .snum{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--indigo-deep); margin-bottom:18px;}
+  .step h3{font-family:'Space Grotesk',sans-serif; font-size:19px; font-weight:700; margin-bottom:10px;}
+  .step p{font-size:14px; color:var(--slate);}
+
+  .sector-strip{background:var(--paper-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .sector-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  @media (max-width:800px){ .sector-grid{grid-template-columns:1fr 1fr;} }
+  .sector-card{background:var(--white); border-radius:10px; padding:24px; border:1px solid var(--line);}
+  .sector-card h4{font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:700; margin-bottom:8px;}
+  .sector-card p{font-size:12.5px; color:var(--slate);}
+
+  .form-card{background:var(--ink); color:white; border-radius:16px; padding:44px; display:grid; grid-template-columns:1fr 1fr; gap:44px; align-items:center;}
+  @media (max-width:800px){ .form-card{grid-template-columns:1fr;} }
+  .form-card h2{font-family:'Space Grotesk',sans-serif; font-size:28px; margin-bottom:14px; font-weight:700;}
+  .form-card p{color:#B8B8CE; font-size:14.5px;}
+  .fake-form{background:white; border-radius:10px; padding:26px;}
+  .fake-field{margin-bottom:14px;}
+  .fake-field label{display:block; font-size:11px; color:var(--slate); margin-bottom:5px; font-family:'JetBrains Mono',monospace; text-transform:uppercase;}
+  .fake-field .box{border:1px solid var(--line); border-radius:8px; padding:11px 13px; font-size:13.5px; color:#9A9AAE; background:var(--paper);}
+  .fake-submit{background:var(--coral); color:white; text-align:center; padding:12px; border-radius:8px; font-weight:600; font-size:13.5px; margin-top:6px;}
+
+  footer{padding:40px 0; border-top:1px solid var(--line); font-size:12px; color:var(--slate); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+<div class="pitch-banner">SAMPLE BUILD — created by QivaLabs for Atheni · not a live site</div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Atheni</div>
+    <div class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#simulator">See it work</a>
+      <a href="#sectors">Sectors</a>
+    </div>
+    <a class="navcta" href="#contact">Book a walkthrough</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow reveal">The AI adoption company</div>
+      <h1 class="display reveal">Everyone got the AI.<br>Almost nobody got the <em>adoption.</em></h1>
+      <p class="lead reveal">Atheni sits alongside ChatGPT, Claude, and Copilot — giving every person role-specific guidance in the flow of their actual work, and showing leaders whether capability is really building.</p>
+      <div class="cta-row reveal">
+        <a href="#simulator" class="btn btn-primary">See a live nudge</a>
+        <a href="#contact" class="btn btn-ghost">Book a walkthrough</a>
+      </div>
+    </div>
+    <div class="sim-card reveal">
+      <div class="sim-label">Try it — pick a role</div>
+      <div class="role-picker">
+        <button class="role-btn active" data-role="analyst">Financial Analyst</button>
+        <button class="role-btn" data-role="teacher">Teacher</button>
+        <button class="role-btn" data-role="ops">Ops Manager</button>
+      </div>
+      <div class="chat-mock" id="chatMock">
+        <div class="chat-line">You're working in ChatGPT on a variance report…</div>
+        <div class="chat-user" id="userLine">"Summarise this month's budget variance for the board."</div>
+        <div class="nudge" id="nudgeText">Before you summarise — ask it to flag the 3 largest drivers first. A summary without drivers reads as noise to a board, not insight.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="wrap stats-grid">
+    <div class="reveal"><div class="stat-num" data-count="90" data-suffix="%">0</div><div class="stat-label">Adoption within 90 days</div></div>
+    <div class="reveal"><div class="stat-num" data-count="2" data-prefix="" data-suffix=" yrs">0</div><div class="stat-label">Methodology field-tested</div></div>
+    <div class="reveal"><div class="stat-num" data-count="5">0</div><div class="stat-label">Sectors deployed in</div></div>
+    <div class="reveal"><div class="stat-num" data-count="100" data-suffix="%">0</div><div class="stat-label">In-workflow, not workshops</div></div>
+  </div>
+</div>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">How it works</div>
+      <h2 class="display">Coaching, not training</h2>
+      <p>Workshops fade in six weeks. Atheni stays in the workflow — because that's where habits actually change.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal"><div class="snum">01 / ASSESS</div><h3>Map the real work</h3><p>We identify where AI could change outcomes for each role — not generic use cases.</p></div>
+      <div class="step reveal"><div class="snum">02 / EMBED</div><h3>Guidance in the flow</h3><p>Role-specific nudges appear alongside ChatGPT, Claude, and Copilot as people work.</p></div>
+      <div class="step reveal"><div class="snum">03 / MEASURE</div><h3>Prove the shift</h3><p>Leaders see whether people are actually thinking differently — not just logging in.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="sector-strip">
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="kicker">Tested across sectors</div>
+        <h2 class="display">Two years of field work, before the platform</h2>
+      </div>
+      <div class="sector-grid">
+        <div class="sector-card reveal"><h4>Financial Services</h4><p>FCA-regulated firms, embedding AI guidance into judgement-heavy work.</p></div>
+        <div class="sector-card reveal"><h4>Private Equity</h4><p>Deal teams using AI for faster, sharper diligence work.</p></div>
+        <div class="sector-card reveal"><h4>Manufacturing</h4><p>North East operators applying AI to planning and quality processes.</p></div>
+        <div class="sector-card reveal"><h4>Education</h4><p>Further and executive education, from South Wales to Durham.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="form-card reveal">
+      <div>
+        <h2>See it on your own workflows.</h2>
+        <p>A 20-minute walkthrough, built around a real task your team already does.</p>
+      </div>
+      <div class="fake-form">
+        <div class="fake-field"><label>Name</label><div class="box">Alex Rivera</div></div>
+        <div class="fake-field"><label>Work email</label><div class="box">alex@company.com</div></div>
+        <div class="fake-field"><label>Team size</label><div class="box">Select a range…</div></div>
+        <div class="fake-submit">Book a Walkthrough</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%; flex-wrap:wrap; gap:10px;">
+    <span>Atheni is a real company — this is a concept site, not their live site.</span>
+    <span>Sample build by QivaLabs — not affiliated with or endorsed by Atheni.</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  const counters = document.querySelectorAll('.stat-num');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      const el = e.target;
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      const dur = 1100;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => cio.observe(el));
+
+  const roleData = {
+    analyst: {
+      user: '"Summarise this month\'s budget variance for the board."',
+      nudge: 'Before you summarise — ask it to flag the 3 largest drivers first. A summary without drivers reads as noise to a board, not insight.'
+    },
+    teacher: {
+      user: '"Write feedback for 30 student essays on the French Revolution."',
+      nudge: 'Ask it to draft feedback per rubric criterion, not per essay — you\'ll catch class-wide gaps you\'d otherwise miss essay-by-essay.'
+    },
+    ops: {
+      user: '"Draft a plan to reduce late deliveries next quarter."',
+      nudge: 'Push it to separate causes from symptoms first. A plan built on symptoms fixes the complaint, not the delay.'
+    }
+  };
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = roleData[btn.dataset.role];
+      document.getElementById('userLine').textContent = d.user;
+      const nudge = document.getElementById('nudgeText');
+      nudge.style.animation = 'none';
+      void nudge.offsetWidth;
+      nudge.style.animation = 'rise .4s ease';
+      nudge.textContent = d.nudge;
+    });
+  });
+</script>
+
+</body>
+</html>
